@@ -59,6 +59,16 @@
 #include <linux/tcp.h>
 #include <linux/ip.h>
 
+/* Fallbacks for older libc/kernel UAPI headers. */
+#ifndef NLM_F_ACK_TLVS
+#define NLM_F_ACK_TLVS 0x200
+#endif
+#ifndef NLMSGERR_ATTR_MSG
+#define NLMSGERR_ATTR_MSG 1
+#endif
+#ifndef MAP_FIXED_NOREPLACE
+#define MAP_FIXED_NOREPLACE 0x100000
+#endif
 
 #define TX "dnrtx"
 #define RX "dnrrx"
